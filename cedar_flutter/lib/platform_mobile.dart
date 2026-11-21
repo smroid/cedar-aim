@@ -176,7 +176,9 @@ const Duration _btReconnectCooldown = Duration(seconds: 25);
 const _options = ChannelOptions(
   credentials: ChannelCredentials.insecure(),
   connectTimeout: Duration(seconds: 5),
-  // No max connection age needed on a local network; suppress periodic GOAWAY.
+  // No max connection age needed on a local network or Bluetooth; suppress
+  // periodic GOAWAY. Over Bluetooth, grpc-dart's default (50 minutes) would
+  // drop the RFCOMM link and cost a reconnect.
   connectionTimeout: Duration(days: 365),
 );
 
@@ -570,9 +572,7 @@ Future<CedarClient> getClientImpl() async {
       _channel = ClientChannel(
         InternetAddress.loopbackIPv4.address,
         port: _activeProxyPort!,
-        options: const ChannelOptions(
-          credentials: ChannelCredentials.insecure(),
-        ),
+        options: _options,
       );
       _client = CedarClient(_channel!, interceptors: [_ClientIdInterceptor()]);
       return _client!;
