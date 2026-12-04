@@ -1,5 +1,21 @@
 # Cedar Aim Release Notes
 
+## 1.3.5 (build 39)
+
+Changes since 1.3.4 (build 38).
+
+### Display
+
+- Text size is no longer affected by the phone's system font-size setting;
+  it's controlled only by the app's own text size.
+- Pinching to change text size now responds immediately and needs a smaller
+  pinch.
+
+### Fixes
+
+- Fixed Bluetooth connections dropping and reconnecting every 50 minutes.
+- The shutdown menu item now names the device it shuts down.
+
 ## 1.3.4 (build 38)
 
 Changes since 1.3.3 (build 37).
