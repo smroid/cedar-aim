@@ -37,6 +37,9 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.2
 
+  # Variable-weight icons (used for the thin "End goto" hand).
+  material_symbols_icons: ^4.2960.0
+
   grpc: ^4.1.0
   protobuf: ^4.0.0
   sprintf: ^7.0.0

@@ -17,6 +17,7 @@ import 'package:cedar_flutter/google/protobuf/timestamp.pb.dart';
 import 'package:cedar_flutter/guidance.dart';
 import 'package:cedar_flutter/interstitial_msg.dart';
 import 'package:cedar_flutter/perf_gauge.dart';
+import 'package:cedar_flutter/realign_icon.dart';
 import 'package:cedar_flutter/server_log.dart';
 import 'package:cedar_flutter/settings.dart';
 import 'package:cedar_flutter/sky_coords_dialog.dart';
@@ -24,6 +25,7 @@ import 'package:cedar_flutter/slew_directions.dart';
 import 'package:cedar_flutter/themes.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter/widgets.dart' as flutter_widgets;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -1791,20 +1793,23 @@ class MyHomePageState extends State<MyHomePage> {
   }
 
   Widget slewReAlignButton({double? fontSize = 14.0}) {
-    return OutlinedButton(
-        style: OutlinedButton.styleFrom(
-            padding: EdgeInsets.zero,
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12))),
-        child: Transform.translate(offset: Offset(0, -(fontSize ?? 14.0) * 0.2), child: Text(
-          textAlign: TextAlign.center,
-          style: TextStyle(
-              fontSize: fontSize,
-              height: 1.1),
-          textScaler: textScaler(context),
-          "Re\nalign",
-        )),
-        onPressed: () {
+    final color = Theme.of(context).colorScheme.primary;
+    final size = fontSize ?? 14.0;
+    // Re-align icon with a small "Re-align" legend underneath.
+    return GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            RealignIcon(size: size * 2.0 * textScaleFactor(context), color: color),
+            Text(
+              "Re-align",
+              style: TextStyle(fontSize: size * 0.7, color: color, height: 1.0),
+              textScaler: textScaler(context),
+            ),
+          ],
+        ),
+        onTap: () {
           _wantAlignFeedback = true;
           _captureBoresight(); // Re-align.
           final catalogEntry = _slewRequest?.targetCatalogEntry;
@@ -1962,22 +1967,29 @@ class MyHomePageState extends State<MyHomePage> {
   }
 
   Widget endGotoButton({double? fontSize = 14.0}) {
-    return OutlinedButton(
-        style: OutlinedButton.styleFrom(
-            padding: EdgeInsets.zero,
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12))),
-        child: Transform.translate(offset: Offset(0, -(fontSize ?? 14.0) * 0.2), child: Text(
-          textAlign: TextAlign.center,
-          style: TextStyle(
-              fontSize: fontSize,
-              height: 1.1),
-          "End\ngoto",
-          textScaler: textScaler(context),
-        )),
-        onPressed: () {
-          _stopSlew();
-        });
+    final color = Theme.of(context).colorScheme.primary;
+    final size = fontSize ?? 14.0;
+    // Raised-hand stop icon with a small "End goto" legend underneath.
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () {
+        _stopSlew();
+      },
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(Symbols.back_hand,
+              size: size * 2.0 * textScaleFactor(context),
+              weight: 160,
+              color: color),
+          Text(
+            "End goto",
+            style: TextStyle(fontSize: size * 0.7, color: color, height: 1.0),
+            textScaler: textScaler(context),
+          ),
+        ],
+      ),
+    );
   }
 
   Widget _buildControlsWidget([Size? containerSize]) {
