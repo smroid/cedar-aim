@@ -1,5 +1,22 @@
 # Cedar Aim Release Notes
 
+## 1.3.6 (build 40)
+
+Changes since 1.3.5 (build 39).
+
+### Goto
+
+- "End goto" and "Re-align" are now icons (a raised hand, and a bullseye with
+  a target cross) with small legends.
+
+### Alignment
+
+- In the setup align flow, once you tap the object your scope is pointed at,
+  the "3. Tap object scope is pointed at" instruction is replaced by a
+  "Re-align" icon. Tapping it re-finds the object near where you tapped and
+  re-aligns on its current position, confirming with a message naming the
+  object.
+
 ## 1.3.5 (build 39)
 
 Changes since 1.3.4 (build 38).
