@@ -24,6 +24,7 @@ class ControlsWidget extends StatelessWidget {
   final bool focusAid;
   final bool daylightMode;
   final bool canAlign;
+  final bool alignTargetTapped;
   final bool setupMode;
   final dynamic slewRequest;
   final dynamic boresightImageBytes;
@@ -43,6 +44,7 @@ class ControlsWidget extends StatelessWidget {
   final Widget Function({double? fontSize}) focusDoneButton;
   final Widget Function({double? fontSize}) setupAlignSkipOrDoneButton;
   final Widget Function({double? fontSize}) slewReAlignButton;
+  final Widget Function({double? fontSize}) setupReAlignButton;
   final Widget Function(double size) catalogButton;
   final Widget Function({double? fontSize}) endGotoButton;
   final Widget Function(double size, double scaleFactor) perfGauge;
@@ -57,6 +59,7 @@ class ControlsWidget extends StatelessWidget {
     required this.focusAid,
     required this.daylightMode,
     required this.canAlign,
+    required this.alignTargetTapped,
     required this.setupMode,
     required this.slewRequest,
     required this.boresightImageBytes,
@@ -72,6 +75,7 @@ class ControlsWidget extends StatelessWidget {
     required this.focusDoneButton,
     required this.setupAlignSkipOrDoneButton,
     required this.slewReAlignButton,
+    required this.setupReAlignButton,
     required this.catalogButton,
     required this.endGotoButton,
     required this.perfGauge,
@@ -143,15 +147,19 @@ class ControlsWidget extends StatelessWidget {
                           height: textBoxHeight,
                           child: Align(
                               alignment: Alignment.center,
-                              child: Text(
-                                "3. Tap object scope is pointed at",
-                                maxLines: 8,
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                    color: color,
-                                    fontSize: 12 * panelScaleFactor),
-                                textScaler: textScaler(context),
-                              ))),
+                              child: alignTargetTapped
+                                  // Target chosen; show the Re-align control in
+                                  // place of the instruction.
+                                  ? setupReAlignButton(fontSize: buttonFont)
+                                  : Text(
+                                      "3. Tap object scope is pointed at",
+                                      maxLines: 8,
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                          color: color,
+                                          fontSize: 12 * panelScaleFactor),
+                                      textScaler: textScaler(context),
+                                    ))),
                     ]),
         );
 
@@ -184,8 +192,9 @@ class ControlsWidget extends StatelessWidget {
           canAlign &&
           boresightImageBytes != null &&
           !slewRequest!.hasTargetAltAz();
-      if (!showReAlign || !mainExtent.isFinite) return null;
-
+      if (!showReAlign || !mainExtent.isFinite) {
+        return null;
+      }
       // Extents along the panel's main axis (vertical in this widget's frame).
       final slotMain = portrait ? slotWidth : gaugeSize;
       final reAlignMain = portrait ? gotoButtonWidth : gotoButtonHeight;

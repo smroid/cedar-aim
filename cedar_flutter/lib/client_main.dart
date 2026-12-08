@@ -645,6 +645,9 @@ class MyHomePageState extends State<MyHomePage> {
 
   // State for align mode.
   bool _alignTargetTapped = false;
+  // Image position of the tap that selected the alignment target, for the
+  // setup-mode Re-align button to re-find the target.
+  Offset? _designatedTapPosition;
   bool _wantAlignFeedback = false;
 
   // Information from most recent FrameResult.
@@ -917,7 +920,19 @@ class MyHomePageState extends State<MyHomePage> {
     _focusAid = operationSettings.focusAssistMode;
     bool newFocusMode = _setupMode && _focusAid;
     bool newAlignMode = _setupMode && !_focusAid;
+    if (newAlignMode && !prevAlignMode) {
+      // (Re-)entering the align flow, for any reason: forget the previous
+      // alignment target and the Re-align state.
+      _alignTargetTapped = false;
+      _designatedTapPosition = null;
+    }
+    final prevDaylightMode = _daylightMode;
     _daylightMode = operationSettings.daylightMode;
+    if (_daylightMode != prevDaylightMode) {
+      // A target tapped in one mode doesn't carry over to the other.
+      _alignTargetTapped = false;
+      _designatedTapPosition = null;
+    }
     _skipFocusActive = response.skipFocusActive;
     if (_setupMode) {
       _transitionToSetup = false;
@@ -1792,24 +1807,60 @@ class MyHomePageState extends State<MyHomePage> {
         });
   }
 
-  Widget slewReAlignButton({double? fontSize = 14.0}) {
+  // Re-align icon with a small "Re-align" legend underneath.
+  Widget _reAlignControl(double? fontSize, VoidCallback onTap) {
     final color = Theme.of(context).colorScheme.primary;
     final size = fontSize ?? 14.0;
-    // Re-align icon with a small "Re-align" legend underneath.
     return GestureDetector(
         behavior: HitTestBehavior.opaque,
+        onTap: onTap,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            RealignIcon(size: size * 2.0 * textScaleFactor(context), color: color),
+            RealignIcon(
+                size: size * 2.0 * textScaleFactor(context), color: color),
             Text(
               "Re-align",
               style: TextStyle(fontSize: size * 0.7, color: color, height: 1.0),
               textScaler: textScaler(context),
             ),
           ],
-        ),
-        onTap: () {
+        ));
+  }
+
+  // In setup align mode: re-find the originally tapped alignment target near
+  // the tap position, and align on its current centroid. (capture_boresight
+  // is not valid in setup mode on the server.)
+  Widget setupReAlignButton({double? fontSize = 14.0}) {
+    return _reAlignControl(fontSize, () {
+      final tapPos = _designatedTapPosition;
+      if (tapPos == null) {
+        return;
+      }
+      final star = _findStarHit(tapPos, hitTolerance);
+      String message;
+      if (star == null) {
+        message = 'Alignment target not found';
+      } else {
+        _wantAlignFeedback = true;
+        _designateBoresight(
+            Offset(star.centroidPosition.x, star.centroidPosition.y));
+        // The re-found star may be a different one than originally tapped, if
+        // the field has shifted, so look up its name afresh.
+        final name = _getCatalogEntryNameForStar(star.centroidPosition);
+        message = name != null && name.isNotEmpty
+            ? 'Re-aligned on $name'
+            : 'Re-aligned on alignment target';
+      }
+      // Replace any snackbar still showing so this one appears immediately.
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(message)));
+    });
+  }
+
+  Widget slewReAlignButton({double? fontSize = 14.0}) {
+    return _reAlignControl(fontSize, () {
           _wantAlignFeedback = true;
           _captureBoresight(); // Re-align.
           final catalogEntry = _slewRequest?.targetCatalogEntry;
@@ -1826,7 +1877,7 @@ class MyHomePageState extends State<MyHomePage> {
               content: Text(message),
             ),
           );
-        });
+    });
   }
 
   Widget catalogButton(double size) {
@@ -1980,7 +2031,7 @@ class MyHomePageState extends State<MyHomePage> {
         children: [
           Icon(Symbols.back_hand,
               size: size * 2.0 * textScaleFactor(context),
-              weight: 160,
+              weight: 240,
               color: color),
           Text(
             "End goto",
@@ -1999,6 +2050,7 @@ class MyHomePageState extends State<MyHomePage> {
       focusAid: _focusAid,
       daylightMode: _daylightMode,
       canAlign: _canAlign,
+      alignTargetTapped: _alignTargetTapped,
       setupMode: _setupMode,
       slewRequest: _slewRequest,
       boresightImageBytes: _boresightImageBytes,
@@ -2041,6 +2093,8 @@ class MyHomePageState extends State<MyHomePage> {
           setupAlignSkipOrDoneButton(fontSize: fontSize),
       slewReAlignButton: ({double? fontSize}) =>
           slewReAlignButton(fontSize: fontSize),
+      setupReAlignButton: ({double? fontSize}) =>
+          setupReAlignButton(fontSize: fontSize),
       catalogButton: (double size) => catalogButton(size),
       endGotoButton: ({double? fontSize}) => endGotoButton(fontSize: fontSize),
       perfGauge: (double size, double scaleFactor) => PerfGauge(
@@ -2423,6 +2477,7 @@ class MyHomePageState extends State<MyHomePage> {
                     } else {
                       var star = _findStarHit(localPosition, hitTolerance);
                       if (star != null) {
+                        _designatedTapPosition = localPosition;
                         _designateBoresight(Offset(
                           star.centroidPosition.x,
                           star.centroidPosition.y,
