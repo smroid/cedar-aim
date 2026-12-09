@@ -185,7 +185,7 @@ void setWakeLock(bool locked) {
 
 Future<bool> getWakeLock() async {
   try {
-    return getWakeLockImpl();
+    return await getWakeLockImpl();
   } catch (e) {
     debugPrint('rpcFailed: $e');
     return false;
@@ -198,7 +198,7 @@ Future<bool> canGetLocation() async {
 
 Future<Position?> getLocation() async {
   try {
-    return getLocationImpl();
+    return await getLocationImpl();
   } catch (e) {
     debugPrint('getLocation: $e');
     rethrow;
