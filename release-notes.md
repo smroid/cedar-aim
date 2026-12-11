@@ -1,5 +1,13 @@
 # Cedar Aim Release Notes
 
+## 1.3.7 (build 41)
+
+Changes since 1.3.6 (build 40).
+
+### Internal
+
+- Upgraded to Flutter 3.50.2.
+
 ## 1.3.6 (build 40)
 
 Changes since 1.3.5 (build 39).

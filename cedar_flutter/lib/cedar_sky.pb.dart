@@ -13,9 +13,9 @@ import 'dart:core' as $core;
 
 import 'package:protobuf/protobuf.dart' as $pb;
 
-import 'cedar_common.pb.dart' as $1;
+import 'cedar_common.pb.dart' as $2;
 import 'cedar_sky.pbenum.dart';
-import 'google/protobuf/timestamp.pb.dart' as $0;
+import 'google/protobuf/timestamp.pb.dart' as $3;
 
 export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
 
@@ -451,7 +451,7 @@ class SelectedCatalogEntry extends $pb.GeneratedMessage {
 
 class SkyEvent extends $pb.GeneratedMessage {
   factory SkyEvent({
-    $0.Timestamp? time,
+    $3.Timestamp? time,
     $core.double? value,
   }) {
     final $result = create();
@@ -468,7 +468,7 @@ class SkyEvent extends $pb.GeneratedMessage {
   factory SkyEvent.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'SkyEvent', package: const $pb.PackageName(_omitMessageNames ? '' : 'cedar_sky'), createEmptyInstance: create)
-    ..aOM<$0.Timestamp>(1, _omitFieldNames ? '' : 'time', subBuilder: $0.Timestamp.create)
+    ..aOM<$3.Timestamp>(1, _omitFieldNames ? '' : 'time', subBuilder: $3.Timestamp.create)
     ..a<$core.double>(2, _omitFieldNames ? '' : 'value', $pb.PbFieldType.OD)
     ..hasRequiredFields = false
   ;
@@ -495,15 +495,15 @@ class SkyEvent extends $pb.GeneratedMessage {
   static SkyEvent? _defaultInstance;
 
   @$pb.TagNumber(1)
-  $0.Timestamp get time => $_getN(0);
+  $3.Timestamp get time => $_getN(0);
   @$pb.TagNumber(1)
-  set time($0.Timestamp v) { $_setField(1, v); }
+  set time($3.Timestamp v) { $_setField(1, v); }
   @$pb.TagNumber(1)
   $core.bool hasTime() => $_has(0);
   @$pb.TagNumber(1)
   void clearTime() => $_clearField(1);
   @$pb.TagNumber(1)
-  $0.Timestamp ensureTime() => $_ensure(0);
+  $3.Timestamp ensureTime() => $_ensure(0);
 
   /// For a rise/set event, azimuth (degrees, positive clockwise from north)
   /// at that event. For a culmination event, altitude (degrees) at that
@@ -664,7 +664,7 @@ class CatalogEntry extends $pb.GeneratedMessage {
   factory CatalogEntry({
     $core.String? catalogLabel,
     $core.String? catalogEntry,
-    $1.CelestialCoord? coord,
+    $2.CelestialCoord? coord,
     Constellation? constellation,
     ObjectType? objectType,
     $core.double? magnitude,
@@ -717,7 +717,7 @@ class CatalogEntry extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'CatalogEntry', package: const $pb.PackageName(_omitMessageNames ? '' : 'cedar_sky'), createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'catalogLabel')
     ..aOS(2, _omitFieldNames ? '' : 'catalogEntry')
-    ..aOM<$1.CelestialCoord>(3, _omitFieldNames ? '' : 'coord', subBuilder: $1.CelestialCoord.create)
+    ..aOM<$2.CelestialCoord>(3, _omitFieldNames ? '' : 'coord', subBuilder: $2.CelestialCoord.create)
     ..aOM<Constellation>(4, _omitFieldNames ? '' : 'constellation', subBuilder: Constellation.create)
     ..aOM<ObjectType>(5, _omitFieldNames ? '' : 'objectType', subBuilder: ObjectType.create)
     ..a<$core.double>(6, _omitFieldNames ? '' : 'magnitude', $pb.PbFieldType.OD)
@@ -771,15 +771,15 @@ class CatalogEntry extends $pb.GeneratedMessage {
   void clearCatalogEntry() => $_clearField(2);
 
   @$pb.TagNumber(3)
-  $1.CelestialCoord get coord => $_getN(2);
+  $2.CelestialCoord get coord => $_getN(2);
   @$pb.TagNumber(3)
-  set coord($1.CelestialCoord v) { $_setField(3, v); }
+  set coord($2.CelestialCoord v) { $_setField(3, v); }
   @$pb.TagNumber(3)
   $core.bool hasCoord() => $_has(2);
   @$pb.TagNumber(3)
   void clearCoord() => $_clearField(3);
   @$pb.TagNumber(3)
-  $1.CelestialCoord ensureCoord() => $_ensure(2);
+  $2.CelestialCoord ensureCoord() => $_ensure(2);
 
   @$pb.TagNumber(4)
   Constellation get constellation => $_getN(3);
