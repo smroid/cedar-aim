@@ -168,8 +168,7 @@ class CedarDrawer extends StatelessWidget {
 
   // Helper method for Check for Update button.
   Widget? _buildCheckForUpdateButton() {
-    // DIY Cedar has no update server.
-    if (controller.updaterInfo == null || controller.isDIY) {
+    if (controller.updaterInfo == null || !controller.updateServiceAvailable) {
       return null;
     }
     return Align(
